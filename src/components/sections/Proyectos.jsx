@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ChevronLeft, ChevronRight, ExternalLink, Eye, Images } from 'lucide-react';
+import { ArrowRight, ChevronLeft, ChevronRight, ExternalLink, Eye, Images } from 'lucide-react';
 import { listaProyectos } from '../../data/proyectos';
 import GaleriaProyectos from '../GaleriaProyectos';
 import { useAccessibility } from '../../context/AccessibilityContext';
 
-export const Proyectos = () => {
+export const Proyectos = ({ onOpenProject }) => {
   const [indice, setIndice] = useState(0);
   const [galeriaAbierta, setGaleriaAbierta] = useState(false);
   const { animacionesActivas } = useAccessibility();
@@ -54,8 +54,8 @@ export const Proyectos = () => {
 
         <div className="flex min-w-0 flex-col p-5 sm:p-7">
           <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
-            <h3 className="max-w-xl text-2xl font-bold leading-tight text-white sm:text-3xl">{proyecto.titulo.replace(' (En desarrollo)', '')}</h3>
-            <span className="border border-[var(--color-hologram-soft)] bg-[var(--color-hologram-faint)] px-2 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--color-hologram)]">En desarrollo</span>
+            <h3 className="max-w-xl text-2xl font-bold leading-tight text-white sm:text-3xl">{proyecto.titulo}</h3>
+            <span className="border border-[var(--color-hologram-soft)] bg-[var(--color-hologram-faint)] px-2 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--color-hologram)]">{proyecto.estado}</span>
           </div>
 
           <div className="mb-5">
@@ -70,11 +70,24 @@ export const Proyectos = () => {
             ))}
           </div>
 
-          {proyecto.url && (
-            <a href={proyecto.url} target="_blank" rel="noopener noreferrer" className="mt-auto inline-flex min-h-[44px] items-center justify-center gap-2 border border-[var(--color-hologram)] bg-[var(--color-hologram-soft)] px-4 py-3 font-mono text-xs text-white transition-colors hover:bg-[var(--color-hologram)] hover:text-black">
-              Visitar proyecto <ExternalLink size={15} />
+          <div className="mt-auto flex flex-wrap gap-3">
+            <a
+              href={`/proyectos/${proyecto.slug}`}
+              onClick={(evento) => {
+                if (evento.button !== 0 || evento.metaKey || evento.ctrlKey || evento.shiftKey || evento.altKey) return;
+                evento.preventDefault();
+                onOpenProject(`/proyectos/${proyecto.slug}`);
+              }}
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 border border-[var(--color-hologram)] bg-[var(--color-hologram-soft)] px-4 py-3 font-mono text-xs text-white transition-colors hover:bg-[var(--color-hologram)] hover:text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-hologram)]"
+            >
+              Ver caso completo <ArrowRight size={15} />
             </a>
-          )}
+            {proyecto.url && (
+              <a href={proyecto.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center justify-center gap-2 border border-[var(--color-hologram-soft)] px-4 py-3 font-mono text-xs text-[var(--color-hologram)] transition-colors hover:border-[var(--color-hologram)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-hologram)]">
+                Visitar proyecto <ExternalLink size={15} />
+              </a>
+            )}
+          </div>
         </div>
       </motion.article>
 

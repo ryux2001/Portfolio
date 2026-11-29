@@ -1,12 +1,23 @@
 export const listaProyectos = [
   {
     id: 1,
-    titulo: "CoreXScoring (En desarrollo)",
+    slug: "corexscoring",
+    titulo: "CoreXScoring",
+    estado: "En desarrollo",
     imagen: "/ImagenesProyectos/ComponentsPC/Components-pc.png",
-    descripcion:
-      "App Web dedicada al análisis de componentes de PC, su principal característica es ofrecer notas en cada aspecto relevante de un componente, con una nota calidad-precio influenciada por un precio dinámico que el usuario podrá modificar. Además, ofrece comparativas no solo de componentes, sino también de configuraciones completas y recortadas, con precio dinámico en tiempo real. Además, cuenta con un asistente de IA que te puede ayudar con información de la web, qué productos se encuentran en el catálogo, hacer recomendaciones, configurarte y guardarte una configuración completa, modificar precios y mucho más.",
+    descripcion: "Análisis y comparación de componentes y configuraciones de PC, con precios ajustables y asistencia de IA.",
     tecnologias: ["TypeScript", "Next.js", "Supabase", "AI"],
     url: "https://corexscoring.com/",
+    situacionActual: "En desarrollo, con análisis de componentes, comparativas y asistencia de IA.",
+    prioridad: "Por definir",
+    caso: {
+      origen: "Pendiente de completar con la historia real del origen de la idea.",
+      problema: "Elegir componentes de PC implica comparar especificaciones, precios y compromisos entre piezas. CoreXScoring reúne esa información para facilitar la evaluación de componentes y equipos completos.",
+      construccion: "La aplicación organiza un catálogo de componentes, puntuaciones por aspectos relevantes, comparativas de equipos y un asistente de IA conectado con la información del proyecto.",
+      tecnologias: "TypeScript y Next.js forman la base de la aplicación web; Supabase cubre la capa de datos. La integración de IA permite consultar el catálogo y trabajar con configuraciones.",
+      futuro: "Posibles siguientes pasos: ampliar el catálogo, mejorar los criterios de evaluación y evolucionar las herramientas de comparación. Esta propuesta es contenido de demo, no una hoja de ruta confirmada.",
+      demo: true,
+    },
     galeria: [
       "/ImagenesProyectos/ComponentsPC/Imagen-1.png",
       "/ImagenesProyectos/ComponentsPC/Imagen-2.png",
@@ -17,12 +28,23 @@ export const listaProyectos = [
   },
   {
     id: 2,
-    titulo: "Conversi-AI (En desarrollo)",
+    slug: "conversi-ai",
+    titulo: "Conversi-AI",
+    estado: "En desarrollo",
     imagen: "/ImagenesProyectos/Conversi-ai/i1.webp",
-    descripcion:
-      "Plataforma de aprendizaje de inglés con IA que permite mantener conversaciones por texto o voz y recibir correcciones contextualizadas de un tutor independiente. Incorpora transcripción local con Whisper, soporte para modelos locales y en la nube, interfaz bilingüe y una arquitectura full stack construida con Next.js y NestJS.",
+    descripcion: "Aprendizaje de inglés mediante conversaciones por texto o voz, correcciones contextuales y modelos de IA locales o en la nube.",
     tecnologias: ["TypeScript", "Next.js", "Nest.js", "AI"],
     url: "https://conversy-ai-self.vercel.app/",
+    situacionActual: "En desarrollo, con conversaciones por texto o voz y correcciones contextuales.",
+    prioridad: "Por definir",
+    caso: {
+      origen: "Pendiente de completar con la historia real del origen de la idea.",
+      problema: "Practicar un idioma requiere oportunidades para conversar y recibir correcciones que tengan en cuenta el contexto. Conversi-AI propone reunir esa práctica en una plataforma de conversación asistida.",
+      construccion: "La experiencia permite conversar por texto o voz, recibir correcciones de un tutor y utilizar transcripción local con Whisper. La arquitectura descrita combina una aplicación web y un servicio backend.",
+      tecnologias: "Next.js y NestJS separan la experiencia web del backend. Whisper permite transcribir audio localmente, mientras que el soporte para modelos locales y en la nube da flexibilidad al uso de IA.",
+      futuro: "Posibles siguientes pasos: ampliar las actividades de conversación y pulir la experiencia de corrección y transcripción. Esta propuesta es contenido de demo, no una hoja de ruta confirmada.",
+      demo: true,
+    },
     galeria: [
       "/ImagenesProyectos/Conversi-ai/i1.webp",
       "/ImagenesProyectos/Conversi-ai/i2.webp",
@@ -33,12 +55,23 @@ export const listaProyectos = [
   },
   {
     id: 3,
-    titulo: "VA-Routes (En desarrollo)",
+    slug: "va-routes",
+    titulo: "VA-Routes",
+    estado: "En desarrollo",
     imagen: "/ImagenesProyectos/VA-Routes/i1.webp",
-    descripcion:
-      "Aplicación móvil desarrollada en Flutter para la gestión de rutas de reparto. Incluye acceso por código de ruta, visualización de puntos de entrega en mapa, creación de plantillas de recorrido y seguimiento de paradas, con navegación a cada destino mediante Google Maps. Utiliza Supabase para almacenar y consultar los datos de rutas. Actualmente lo usan 5 empleados de un cliente",
+    descripcion: "Gestión móvil de rutas de reparto, puntos de entrega y paradas con navegación mediante Google Maps.",
     tecnologias: ["Dart", "Flutter", "Supabase"],
     url: null,
+    situacionActual: "En desarrollo; actualmente lo utilizan cinco empleados de un cliente.",
+    prioridad: "Por definir",
+    caso: {
+      origen: "Pendiente de completar con la historia real del origen de la idea y el contexto del cliente.",
+      problema: "Coordinar recorridos y consultar las paradas durante un reparto puede requerir tener a mano la información de ruta y los destinos. VA-Routes ofrece una herramienta móvil para organizar y seguir esos recorridos.",
+      construccion: "La aplicación permite acceder con un código de ruta, consultar entregas en un mapa, crear plantillas de recorrido y abrir cada destino en Google Maps. Los datos de rutas se almacenan en Supabase.",
+      tecnologias: "Flutter y Dart permiten construir la aplicación móvil. Supabase gestiona los datos de rutas y Google Maps facilita la navegación hasta cada destino.",
+      futuro: "Posibles siguientes pasos: recoger feedback de las personas que ya la utilizan y priorizar mejoras a partir de sus recorridos reales. Esta propuesta es contenido de demo, no una hoja de ruta confirmada.",
+      demo: true,
+    },
     galeria: [
       "/ImagenesProyectos/VA-Routes/i1.webp",
       "/ImagenesProyectos/VA-Routes/i2.webp",
@@ -48,5 +81,5 @@ export const listaProyectos = [
       "/ImagenesProyectos/VA-Routes/i6.webp",
       "/ImagenesProyectos/VA-Routes/i7.webp",
     ],
-  }
+  },
 ];
