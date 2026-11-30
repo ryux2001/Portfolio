@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f7f3" data-claro="#f7f7f3" data-oscuro="#171623" />
+    <script>
+      (() => {
+        const raiz = document.documentElement
+        const color = document.querySelector('meta[name="theme-color"]')
+        let guardado
+        try {
+          guardado = localStorage.getItem('rynaldo.servicios.tema')
+        } catch {
+          // La preferencia del sistema sigue disponible si se bloquea el almacenamiento.
+        }
+        const preferencia = guardado === 'claro' || guardado === 'oscuro' ? guardado : 'sistema'
+        const tema = preferencia === 'sistema'
+          ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro')
+          : preferencia
+        raiz.dataset.preferenciaTema = preferencia
+        raiz.dataset.tema = tema
+        color.content = color.dataset[tema]
+      })()
+    </script>
+    <meta name="robots" content="noindex, follow" />
+    <title>ryux.dev | Desarrollo de Software, IA y Automatizaciones</title>
+    <meta name="description" content="Desarrollo de aplicaciones web y móviles, soluciones con inteligencia artificial y automatización de procesos. Software a medida para empresas y emprendedores." />
+    <link rel="canonical" href="https://www.rynaldo.com/servicios" />
+    <link rel="icon" type="image/svg+xml" href="/servicios-assets/marca.svg" />
+    <link rel="preload" href="/src/servicios/assets/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:url" content="https://www.rynaldo.com/servicios" />
+    <meta property="og:title" content="ryux.dev | Desarrollo de Software, IA y Automatizaciones" />
+    <meta property="og:description" content="Desarrollo web y móvil, inteligencia artificial y automatización para empresas y emprendedores." />
+    <meta property="og:image" content="https://www.rynaldo.com/servicios-assets/social.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="ryux.dev · Desarrollo de software independiente" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="ryux.dev | Desarrollo de Software, IA y Automatizaciones" />
+    <meta name="twitter:description" content="Desarrollo web y móvil, inteligencia artificial y automatización para empresas y emprendedores." />
+    <meta name="twitter:image" content="https://www.rynaldo.com/servicios-assets/social.png" />
+    <meta name="twitter:image:alt" content="ryux.dev · Desarrollo de software independiente" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "url": "https://www.rynaldo.com/servicios",
+        "mainEntity": {
+          "@type": "Person",
+          "name": "Ryux Dev",
+          "alternateName": "ryux.dev",
+          "jobTitle": "Desarrollador de software independiente",
+          "knowsAbout": ["Desarrollo web", "Desarrollo móvil", "Inteligencia artificial", "Automatización de procesos"]
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="servicios-root"></div>
+    <noscript>Activa JavaScript para ver los servicios y proyectos de ryux.dev.</noscript>
+    <script type="module" src="/src/servicios/main.jsx"></script>
+  </body>
+</html>

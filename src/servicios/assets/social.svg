@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M20 0H0V20" fill="none" stroke="#d9d5ed"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="#f7f7f3"/>
+  <path stroke="#d8d7de" d="M64 140h1072M64 526h1072"/>
+  <rect x="64" y="58" width="50" height="50" rx="10" fill="#4137b7"/>
+  <path d="M77 89V77h9l8 12h8m-8-12h8v12" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="77" cy="89" r="2.5" fill="#fff"/>
+  <circle cx="102" cy="77" r="2.5" fill="#fff"/>
+  <g font-family="Segoe UI, sans-serif" fill="#19182a">
+    <text x="133" y="92" font-size="30" font-weight="700">ryux.dev</text>
+    <text x="64" y="241" font-size="23" font-weight="600">Desarrollo de software independiente</text>
+    <text x="64" y="324" font-size="66" font-weight="750" letter-spacing="-2">Transformo tus</text>
+    <text x="64" y="397" font-size="66" font-weight="750" letter-spacing="-2">ideas en</text>
+    <text x="64" y="470" font-size="66" font-weight="750" letter-spacing="-2" fill="#4137b7">soluciones digitales.</text>
+    <text x="64" y="576" font-size="24" fill="#49485b">Web y móvil  /  Inteligencia artificial  /  Automatización</text>
+    <text x="1136" y="575" font-size="21" text-anchor="end" fill="#49485b">rynaldo.com/servicios</text>
+  </g>
+  <rect x="738" y="191" width="398" height="295" rx="12" fill="#eeecf8"/>
+  <rect x="738" y="191" width="398" height="295" rx="12" fill="url(#grid)" stroke="#cecadf"/>
+  <path d="M810 336h62m115 0h37m0 0v-58q0-13 13-13h20m-33 71v58q0 13 13 13h20m-33-71h33" fill="none" stroke="#8f84c8" stroke-width="2"/>
+  <rect x="778" y="320" width="32" height="32" rx="5" fill="#fdfdfb" stroke="#8f84c8"/>
+  <rect x="872" y="302" width="115" height="68" rx="7" fill="#4137b7"/>
+  <g fill="#fdfdfb" stroke="#8f84c8">
+    <rect x="1057" y="248" width="37" height="34" rx="5"/>
+    <rect x="1057" y="319" width="37" height="34" rx="5"/>
+    <rect x="1057" y="390" width="37" height="34" rx="5"/>
+  </g>
+  <g stroke="#4137b7" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M788 336h12m-6-6v12M1068 259h15v12h-15zm0 4h15m1 73-8 5-8-5 8-5zm-15 71h15m-4-4 4 4-4 4"/>
+  </g>
+  <path d="m920 328-9 8 9 8m19-16 9 8-9 8m-5-21-8 26" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
