@@ -1,4 +1,4 @@
-import { listaProyectos } from '../data/proyectos.jsx'
+import { proyectosVisibles } from '../data/proyectos.jsx'
 
 export const navegacion = [
   { id: 'servicios', texto: 'Servicios' },
@@ -50,39 +50,43 @@ const casosDeProyecto = [
     slug: 'corexscoring',
     tipo: 'Aplicación web',
     problema: 'Comparar componentes y equipos obliga a cruzar especificaciones y precios de distintas piezas.',
-    solucion: 'Construí un catálogo que reúne los datos de cada componente y facilita comparar opciones desde un mismo sitio.',
-    funciones: ['Catálogo y puntuaciones por criterio', 'Comparativas de componentes y equipos', 'Asistente de IA conectado al catálogo'],
+    solucion: 'Construí un catálogo con puntuaciones, comparativas y un asistente de IA con contexto de la plataforma para consultar piezas y proponer builds.',
+    funciones: ['Catálogo y puntuaciones por criterio', 'Comparativas de componentes y equipos', 'Asistente de IA con contexto para proponer builds'],
     captura: { archivo: '/ImagenesProyectos/ComponentsPC/Imagen-1.png', ancho: 1902, alto: 934, alt: 'Catálogo de CoreXScoring con fichas de procesadores y tarjetas gráficas, precios y controles de comparación' },
   },
   {
-    slug: 'conversi-ai',
-    tipo: 'Prototipo de IA',
-    problema: 'Practicar otro idioma requiere ocasiones para conversar y recibir correcciones con contexto.',
-    solucion: 'Desarrollé una plataforma para practicar inglés con un tutor de IA y conversar por escrito o por voz.',
-    funciones: ['Conversaciones por texto y voz', 'Correcciones contextuales', 'Transcripción local con Whisper'],
-    captura: { ancho: 462, alto: 942, alt: 'Pantalla de Conversi-AI con ideas para empezar una conversación en inglés y acceso al tutor' },
+    slug: 'blocknize',
+    tipo: 'App móvil y multiplataforma',
+    problema: 'Organizar la semana por bloques horarios sin depender de suscripciones ni publicidad, viendo la tarea actual de un vistazo.',
+    solucion: 'Desarrollé una agenda local-first en Android con widgets y modo concentración, conectada a un backend en Neon para compartirla en escritorio y web.',
+    funciones: ['Bloques semanales, historial y modo concentración', 'Widgets Android con tarea actual y tiempo restante', 'Clientes Android, escritorio y web con Neon'],
+    captura: { ancho: 1080, alto: 2400, alt: 'Pantalla de inicio de BlockNize en Android mostrando los bloques del día, horarios y tareas completadas' },
   },
   {
     slug: 'va-routes',
     tipo: 'Aplicación móvil',
-    problema: 'Durante un reparto hay que consultar las paradas y abrir la navegación sin perder de vista el recorrido.',
-    solucion: 'Desarrollé una app para consultar los puntos de entrega, reutilizar recorridos y abrir cada destino en el mapa.',
-    funciones: ['Acceso mediante código de ruta', 'Plantillas de recorridos', 'Navegación con Google Maps'],
+    problema: 'Los chóferes nuevos tienen dificultad para memorizar códigos, ubicaciones y orden de las rutas fijas de reparto.',
+    solucion: 'Desarrollé una app en uso diario por cinco empleados para consultar paradas, personalizar el orden del recorrido y navegar con Google Maps.',
+    funciones: ['Acceso mediante código de ruta', 'Orden predefinido y personalizable de paradas', 'Navegación directa con Google Maps'],
     captura: { ancho: 923, alto: 2000, alt: 'Pantalla de inicio de VA-Routes con campos de acceso sin datos introducidos' },
   },
 ]
 
-export const proyectos = casosDeProyecto.map(({ slug, captura, ...caso }) => {
-  const { titulo, tecnologias, imagen, url } = listaProyectos.find((proyecto) => proyecto.slug === slug)
-  return {
-    ...caso,
-    slug,
-    titulo,
-    tecnologias: tecnologias.map((tecnologia) => tecnologia === 'AI' ? 'IA' : tecnologia),
-    captura: { archivo: imagen, ...captura },
-    url,
-  }
-})
+export const proyectos = casosDeProyecto
+  .map(({ slug, captura, ...caso }) => {
+    const proyectoBase = proyectosVisibles.find((proyecto) => proyecto.slug === slug)
+    if (!proyectoBase) return null
+    const { titulo, tecnologias, imagen, url } = proyectoBase
+    return {
+      ...caso,
+      slug,
+      titulo,
+      tecnologias: tecnologias.map((tecnologia) => tecnologia === 'AI' ? 'IA' : tecnologia),
+      captura: { archivo: imagen, ...captura },
+      url,
+    }
+  })
+  .filter(Boolean)
 
 export const proceso = [
   { titulo: 'Descubrimiento', descripcion: 'Hablamos de tu idea, de lo que te está frenando y de qué te gustaría conseguir.' },
@@ -101,5 +105,12 @@ export const preguntas = [
   ['¿Puedes integrar IA en una aplicación existente?', 'Sí, si la aplicación y sus datos lo permiten. Primero reviso el acceso, la privacidad y cómo comprobar que la integración ayuda en la tarea prevista.'],
   ['¿Puedes automatizar procesos de mi negocio?', 'Puedo ayudarte a detectar pasos repetitivos y a conectar herramientas. La viabilidad depende de cómo funciona el proceso y de los accesos que ofrecen los servicios implicados.'],
   ['¿Ofreces mantenimiento después de la entrega?', 'Podemos acordar soporte, mantenimiento o mejoras después de la entrega. El alcance y las condiciones se definen por separado.'],
-  ['¿Cómo empezamos a trabajar juntos?', 'Cuando se habiliten las solicitudes, podrás contarme tu idea desde el formulario. A partir de ahí, reviso si encaja y te propongo cómo dar el primer paso.'],
+  ['¿Cómo empezamos a trabajar juntos?', 'Cuéntame tu idea desde el formulario o escríbeme directamente por WhatsApp, correo o Instagram. Revisaré tu caso y te propondré cómo dar el primer paso.'],
 ]
+
+export const canalesContacto = {
+  email: 'rynaldobuxeng@gmail.com',
+  whatsapp: 'https://wa.me/34654638196',
+  instagram: 'https://www.instagram.com/ryux.dev/',
+  github: 'https://github.com/ryux2001',
+}

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, ChevronLeft, ChevronRight, ExternalLink, Eye, Images, LayoutGrid } from 'lucide-react';
-import { listaProyectos } from '../../data/proyectos';
+import { proyectosVisibles } from '../../data/proyectos';
 import GaleriaProyectos from '../GaleriaProyectos';
 import { useAccessibility } from '../../context/AccessibilityContext';
 
@@ -11,13 +11,13 @@ export const Proyectos = ({ onOpenProject }) => {
   const [galeriaAbierta, setGaleriaAbierta] = useState(false);
   const [proyectoGaleria, setProyectoGaleria] = useState(null);
   const { animacionesActivas } = useAccessibility();
-  const proyecto = listaProyectos[indice];
-  const hayVariosProyectos = listaProyectos.length > 1;
+  const proyecto = proyectosVisibles[indice];
+  const hayVariosProyectos = proyectosVisibles.length > 1;
 
   if (!proyecto) return null;
 
   const cambiarProyecto = (direccion) => {
-    setIndice((actual) => (actual + direccion + listaProyectos.length) % listaProyectos.length);
+    setIndice((actual) => (actual + direccion + proyectosVisibles.length) % proyectosVisibles.length);
   };
 
   const abrirGaleria = (proyectoSeleccionado) => {
@@ -46,8 +46,8 @@ export const Proyectos = ({ onOpenProject }) => {
           <h2 id="proyectos-titulo" className="text-2xl font-bold uppercase tracking-[0.08em] text-white sm:text-3xl">Proyectos</h2>
           <p aria-live="polite" className="mt-1 font-mono text-xs text-[var(--color-hologram)]">
             {vista === 'galeria'
-              ? `${String(indice + 1).padStart(2, '0')} / ${String(listaProyectos.length).padStart(2, '0')}`
-              : `${String(listaProyectos.length).padStart(2, '0')} proyectos`}
+              ? `${String(indice + 1).padStart(2, '0')} / ${String(proyectosVisibles.length).padStart(2, '0')}`
+              : `${String(proyectosVisibles.length).padStart(2, '0')} proyectos`}
           </p>
         </div>
 
@@ -159,7 +159,7 @@ export const Proyectos = ({ onOpenProject }) => {
         </>
       ) : (
         <div className="hologram-scrollbar grid max-h-[min(52dvh,34rem)] grid-cols-1 gap-4 overflow-y-auto p-2 pr-3 sm:grid-cols-2 xl:grid-cols-3" aria-label="Todos los proyectos">
-          {listaProyectos.map((proyectoCard, cardIndice) => (
+          {proyectosVisibles.map((proyectoCard, cardIndice) => (
             <motion.article
               key={proyectoCard.id}
               initial={animacionesActivas ? { opacity: 0, y: 12 } : false}

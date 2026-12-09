@@ -15,10 +15,10 @@ export const SobreMi = () => {
       <div className="text-left">
         <h2 id="sobre-mi-titulo" className="mb-3 text-3xl font-bold uppercase tracking-[0.08em] text-white sm:text-4xl">Sobre mí</h2>
         <h3 className="mb-6 max-w-md font-mono text-sm leading-6 text-[var(--color-hologram)]">
-          Estudiante de Desarrollo de Aplicaciones Multiplataforma
+          Desarrollador de Aplicaciones Web y Multiplataforma
         </h3>
         <p className="max-w-prose text-[15px] leading-7 text-[color:color-mix(in_srgb,var(--color-hologram)_84%,white)]">
-          Estudiante inclinado a desarrollar apps web y móviles con IA y agentes aplicados, ofreciendo soluciones claras y personalizadas, enfocándome en la experiencia de usuario.
+          Desarrollador enfocado en crear aplicaciones web y móviles con integración de IA y agentes aplicados, ofreciendo soluciones claras, personalizadas y centradas en la experiencia de usuario.
         </p>
       </div>
 

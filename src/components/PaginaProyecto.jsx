@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, ExternalLink, Lightbulb, Target, Wrench, Layers3, Compass, Images } from 'lucide-react';
-import { listaProyectos } from '../data/proyectos';
+import { proyectosVisibles } from '../data/proyectos';
 import GaleriaProyectos from './GaleriaProyectos';
 
 const apartados = [
@@ -19,9 +19,21 @@ const linkInterno = (evento, href, onNavigate) => {
 
 export default function PaginaProyecto({ slug, onNavigate }) {
   const [galeriaAbierta, setGaleriaAbierta] = useState(false);
+  const [indiceGaleria, setIndiceGaleria] = useState(0);
+  const [esVertical, setEsVertical] = useState(false);
   const tituloRef = useRef(null);
-  const indice = listaProyectos.findIndex((proyecto) => proyecto.slug === slug);
-  const proyecto = listaProyectos[indice];
+  const indice = proyectosVisibles.findIndex((proyecto) => proyecto.slug === slug);
+  const proyecto = proyectosVisibles[indice];
+
+  useEffect(() => {
+    setEsVertical(false);
+    setIndiceGaleria(0);
+  }, [slug]);
+
+  const abrirGaleria = (indiceInicial = 0) => {
+    setIndiceGaleria(indiceInicial);
+    setGaleriaAbierta(true);
+  };
 
   useEffect(() => {
     if (!proyecto) return;
@@ -42,8 +54,8 @@ export default function PaginaProyecto({ slug, onNavigate }) {
     );
   }
 
-  const anterior = listaProyectos[(indice - 1 + listaProyectos.length) % listaProyectos.length];
-  const siguiente = listaProyectos[(indice + 1) % listaProyectos.length];
+  const anterior = proyectosVisibles[(indice - 1 + proyectosVisibles.length) % proyectosVisibles.length];
+  const siguiente = proyectosVisibles[(indice + 1) % proyectosVisibles.length];
 
   return (
     <article className="mx-auto w-full max-w-5xl text-left" aria-labelledby="detalle-proyecto-titulo">
@@ -65,20 +77,41 @@ export default function PaginaProyecto({ slug, onNavigate }) {
       </header>
       <p className="mt-4 max-w-3xl text-sm leading-6 text-[color:color-mix(in_srgb,var(--color-hologram)_84%,white)]">{proyecto.situacionActual}</p>
 
-      <figure className="my-7 overflow-hidden border border-[var(--color-hologram-soft)] bg-black">
-        <img src={proyecto.imagen} alt={`Captura de ${proyecto.titulo}`} className="max-h-[32rem] w-full object-cover object-top" />
+      <figure className="my-7 overflow-hidden border border-[var(--color-hologram-soft)] bg-black/80">
+        {esVertical && proyecto.galeria.length > 1 ? (
+          <div className="grid grid-cols-1 gap-4 p-4 sm:grid-cols-3 sm:gap-5 sm:p-6">
+            {proyecto.galeria.slice(0, 3).map((captura, i) => (
+              <button
+                key={captura}
+                type="button"
+                onClick={() => abrirGaleria(i)}
+                aria-label={`Ampliar captura ${i + 1} de ${proyecto.titulo}`}
+                className="group flex items-center justify-center overflow-hidden border border-[var(--color-hologram-soft)] bg-black p-1.5 transition-colors hover:border-[var(--color-hologram)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-hologram)]"
+              >
+                <img
+                  src={captura}
+                  alt={`Captura ${i + 1} de ${proyecto.titulo}`}
+                  onLoad={i === 0 ? (e) => setEsVertical(e.currentTarget.naturalHeight > e.currentTarget.naturalWidth) : undefined}
+                  className="max-h-[28rem] w-auto max-w-full object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+                />
+              </button>
+            ))}
+          </div>
+        ) : (
+          <div className="flex items-center justify-center p-2 sm:p-4">
+            <img
+              src={proyecto.imagen}
+              alt={`Captura de ${proyecto.titulo}`}
+              onLoad={(e) => setEsVertical(e.currentTarget.naturalHeight > e.currentTarget.naturalWidth)}
+              className="mx-auto max-h-[34rem] w-auto max-w-full object-contain"
+            />
+          </div>
+        )}
         <figcaption className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--color-hologram-soft)] px-4 py-2 font-mono text-[10px] text-[color:color-mix(in_srgb,var(--color-hologram)_78%,white)]">
           <span>Vista del proyecto</span>
-          <button type="button" onClick={() => setGaleriaAbierta(true)} className="inline-flex min-h-11 items-center gap-2 px-2 text-xs text-[var(--color-hologram)] underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--color-hologram)]"><Images size={15} /> Ver las {proyecto.galeria.length} capturas</button>
+          <button type="button" onClick={() => abrirGaleria(0)} className="inline-flex min-h-11 items-center gap-2 px-2 text-xs text-[var(--color-hologram)] underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--color-hologram)]"><Images size={15} /> Ver las {proyecto.galeria.length} capturas</button>
         </figcaption>
       </figure>
-
-      {proyecto.caso.demo && (
-        <aside className="mb-8 border border-[var(--color-hologram-soft)] bg-[var(--color-hologram-faint)] px-4 py-3 text-sm leading-6 text-[color:color-mix(in_srgb,var(--color-hologram)_90%,white)]" aria-label="Aviso sobre el contenido">
-          <strong className="mr-1 text-white">Demo de contenido.</strong>
-          La explicación y los motivos tecnológicos son borradores basados en la descripción actual. Confirma o sustituye el origen, las decisiones reales, la prioridad personal y el futuro antes de publicar.
-        </aside>
-      )}
 
       <p className="mb-8 max-w-3xl text-base leading-7 text-[color:color-mix(in_srgb,var(--color-hologram)_90%,white)] sm:text-lg">{proyecto.descripcion}</p>
 
@@ -96,15 +129,17 @@ export default function PaginaProyecto({ slug, onNavigate }) {
         <a href="/" onClick={(evento) => linkInterno(evento, '/', onNavigate)} className="inline-flex min-h-11 items-center gap-2 border border-[var(--color-hologram-soft)] px-4 py-2.5 font-mono text-xs text-[var(--color-hologram)] transition-colors hover:border-[var(--color-hologram)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-hologram)]">Volver a proyectos</a>
       </div>
 
-      <nav aria-label="Otros proyectos" className="mt-8 grid gap-3 border-t border-[var(--color-hologram-soft)] pt-5 sm:grid-cols-2">
-        {[anterior, siguiente].map((otroProyecto, posicion) => (
-          <a key={`${posicion}-${otroProyecto.slug}`} href={`/proyectos/${otroProyecto.slug}`} onClick={(evento) => linkInterno(evento, `/proyectos/${otroProyecto.slug}`, onNavigate)} className="group flex min-h-14 items-center justify-between gap-3 border border-[var(--color-hologram-soft)] px-4 py-3 text-sm text-white transition-colors hover:border-[var(--color-hologram)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-hologram)]">
-            <span className="flex flex-col gap-1"><span className="font-mono text-[10px] uppercase tracking-[0.1em] text-[var(--color-hologram)]">{posicion === 0 ? 'Anterior' : 'Siguiente'}</span>{otroProyecto.titulo}</span>
-            <ArrowRight size={17} className="shrink-0 text-[var(--color-hologram)] transition-transform group-hover:translate-x-1" />
-          </a>
-        ))}
-      </nav>
-      <GaleriaProyectos abierta={galeriaAbierta} proyecto={proyecto} indiceInicial={0} onCerrar={() => setGaleriaAbierta(false)} />
+      {proyectosVisibles.length > 1 && (
+        <nav aria-label="Otros proyectos" className="mt-8 grid gap-3 border-t border-[var(--color-hologram-soft)] pt-5 sm:grid-cols-2">
+          {[anterior, siguiente].map((otroProyecto, posicion) => (
+            <a key={`${posicion}-${otroProyecto.slug}`} href={`/proyectos/${otroProyecto.slug}`} onClick={(evento) => linkInterno(evento, `/proyectos/${otroProyecto.slug}`, onNavigate)} className="group flex min-h-14 items-center justify-between gap-3 border border-[var(--color-hologram-soft)] px-4 py-3 text-sm text-white transition-colors hover:border-[var(--color-hologram)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-hologram)]">
+              <span className="flex flex-col gap-1"><span className="font-mono text-[10px] uppercase tracking-[0.1em] text-[var(--color-hologram)]">{posicion === 0 ? 'Anterior' : 'Siguiente'}</span>{otroProyecto.titulo}</span>
+              <ArrowRight size={17} className="shrink-0 text-[var(--color-hologram)] transition-transform group-hover:translate-x-1" />
+            </a>
+          ))}
+        </nav>
+      )}
+      <GaleriaProyectos abierta={galeriaAbierta} proyecto={proyecto} indiceInicial={indiceGaleria} onCerrar={() => setGaleriaAbierta(false)} />
     </article>
   );
 }

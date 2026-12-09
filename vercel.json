@@ -1,8 +1,10 @@
 {
   "redirects": [
-    { "source": "/servicios/", "destination": "/servicios", "permanent": true }
+    { "source": "/services/", "destination": "/services", "permanent": true },
+    { "source": "/servicios", "destination": "/services", "permanent": true },
+    { "source": "/servicios/", "destination": "/services", "permanent": true }
   ],
   "rewrites": [
-    { "source": "/servicios", "destination": "/servicios.html" }
+    { "source": "/services", "destination": "/servicios.html" }
   ]
 }

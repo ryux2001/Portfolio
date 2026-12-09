@@ -3,13 +3,18 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { fileURLToPath } from 'node:url'
 
-function redirectServicesTrailingSlash(server) {
+function routeServicesEndpoint(server) {
   server.middlewares.use((request, response, next) => {
     const url = new URL(request.url, 'http://localhost')
-    if (url.pathname !== '/servicios/') return next()
-
-    response.writeHead(308, { Location: `/servicios${url.search}` })
-    response.end()
+    if (url.pathname === '/services/') {
+      response.writeHead(308, { Location: `/services${url.search}` })
+      response.end()
+      return
+    }
+    if (url.pathname === '/services') {
+      request.url = `/servicios.html${url.search}`
+    }
+    next()
   })
 }
 
@@ -19,9 +24,9 @@ export default defineConfig({
     react(),
     tailwindcss(),
     {
-      name: 'servicios-trailing-slash',
-      configureServer: redirectServicesTrailingSlash,
-      configurePreviewServer: redirectServicesTrailingSlash,
+      name: 'services-endpoint',
+      configureServer: routeServicesEndpoint,
+      configurePreviewServer: routeServicesEndpoint,
     },
   ],
   base: './',

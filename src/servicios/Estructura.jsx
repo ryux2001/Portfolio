@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { ArrowDown, ArrowUpRight, Github, Menu, SunMoon } from 'lucide-react'
-import { navegacion } from './contenido.js'
+import { ArrowDown, ArrowUpRight, Github, Instagram, Menu, MessageCircle, SunMoon } from 'lucide-react'
+import { canalesContacto, navegacion } from './contenido.js'
 import styles from './servicios.module.css'
 
 function Marca() {
@@ -158,15 +158,24 @@ export function Pie({ privacidad, avisoLegal }) {
             <p>Desarrollo de software independiente.</p>
           </div>
           <nav aria-label="Enlaces del pie de página"><Enlaces /></nav>
-          <a className={styles.enlace} href="https://github.com/ryux2001">
-            <Github size={17} aria-hidden="true" /> GitHub <ArrowUpRight size={14} aria-hidden="true" />
-          </a>
+          <div className={styles.pieRedes}>
+            <a className={styles.enlace} href={canalesContacto.whatsapp} target="_blank" rel="noopener noreferrer">
+              <MessageCircle size={17} aria-hidden="true" /> WhatsApp
+            </a>
+            <a className={styles.enlace} href={canalesContacto.instagram} target="_blank" rel="noopener noreferrer">
+              <Instagram size={17} aria-hidden="true" /> Instagram
+            </a>
+            <a className={styles.enlace} href={canalesContacto.github} target="_blank" rel="noopener noreferrer">
+              <Github size={17} aria-hidden="true" /> GitHub
+            </a>
+          </div>
         </div>
         <div className={styles.pieLegal}>
           <small>© {new Date().getFullYear()} ryux.dev</small>
           <div>
-            {privacidad ? <a href={privacidad}>Política de privacidad</a> : <span>Política de privacidad (pendiente)</span>}
-            {avisoLegal ? <a href={avisoLegal}>Aviso legal</a> : <span>Aviso legal (pendiente)</span>}
+            <a href="/">Portfolio completo</a>
+            {privacidad && <a href={privacidad}>Política de privacidad</a>}
+            {avisoLegal && <a href={avisoLegal}>Aviso legal</a>}
           </div>
         </div>
       </div>

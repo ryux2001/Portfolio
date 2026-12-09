@@ -59,7 +59,7 @@ export function Proyectos() {
     <section className={`${styles.seccion} ${styles.contenedor}`} id="proyectos" tabIndex={-1} aria-labelledby="titulo-proyectos">
       <div className={styles.encabezado}>
         <h2 id="titulo-proyectos">Proyectos seleccionados</h2>
-        <p>Tres aplicaciones que muestran cómo abordo problemas de datos, aprendizaje y trabajo en movilidad.</p>
+        <p>Tres aplicaciones que muestran cómo abordo problemas de datos, organización personal y trabajo en movilidad.</p>
       </div>
       <div className={styles.proyectos}>
         {proyectos.map(({ slug, titulo, tipo, problema, solucion, funciones, tecnologias, captura, url }, indice) => (
@@ -80,7 +80,11 @@ export function Proyectos() {
               <ul className={styles.tecnologias} aria-label="Tecnologías">
                 {tecnologias.map((tecnologia) => <li key={tecnologia}>{tecnologia}</li>)}
               </ul>
-              {url && <a className={styles.enlace} href={url}>Ver {titulo} <ArrowUpRight size={17} aria-hidden="true" /></a>}
+              {url ? (
+                <a className={styles.enlace} href={url} target="_blank" rel="noopener noreferrer">Ver {titulo} <ArrowUpRight size={17} aria-hidden="true" /></a>
+              ) : (
+                <a className={styles.enlace} href={`/proyectos/${slug}`}>Ver caso completo <ArrowUpRight size={17} aria-hidden="true" /></a>
+              )}
             </div>
           </article>
         ))}
